@@ -1,29 +1,31 @@
 import { SingleColumnContainer } from './containers'
+import { headerImage, photoPath } from './data'
+import { Photo } from './photo'
 
 export const Top = () => {
   const works = [
-    { title: 'iGUANEYE', path: 'interior-shop/iguaneye' },
-    { title: 'Waseda no Mori Skin Clinic', path: 'interior-medical/waseda' },
-    { title: 'E.Dental&Ortho', path: 'interior-medical/e' },
-    { title: 'Al-che-cciano con cert', path: 'interior-restaurant/al-che-cciano-con-cert' },
-    { title: 'Senshu Jakarta', path: 'interior-restaurant/senshu' },
-    { title: 'Murakami House', path: 'architecture-house/murakami-ex' },
-    { title: 'Hasegawa Dental Office Fujinomiya', path: 'interior-medical/hasegawa' },
-    { title: 'Ito Dental Clinic Odawara', path: 'interior-medical/ito' },
-    { title: 'Showroom EYES', path: 'interior-gallery/eyes' },
+    { title: 'iGUANEYE', category: 'interior-shop', work: 'iguaneye' },
+    { title: 'Waseda no Mori Skin Clinic', category: 'interior-medical', work: 'waseda' },
+    { title: 'E.Dental&Ortho', category: 'interior-medical', work: 'e' },
+    { title: 'Al-che-cciano con cert', category: 'interior-restaurant', work: 'al-che-cciano-con-cert' },
+    { title: 'Senshu Jakarta', category: 'interior-restaurant', work: 'senshu' },
+    { title: 'Murakami House', category: 'architecture-house', work: 'murakami-ex' },
+    { title: 'Hasegawa Dental Office Fujinomiya', category: 'interior-medical', work: 'hasegawa' },
+    { title: 'Ito Dental Clinic Odawara', category: 'interior-medical', work: 'ito' },
+    { title: 'Showroom EYES', category: 'interior-gallery', work: 'eyes' },
   ]
 
   return (
     <div id="top">
       <SingleColumnContainer>
         <section>
-          <div><img src="/img/header.jpg" alt="iGUANEYE Aoyama" /></div>
+          <div><Photo src={headerImage} alt="iGUANEYE Aoyama" /></div>
           <ul>
             {works.map(work => {
               return (
-                <li key={work.path}>
-                  <a href={`/works/${work.path}`}>
-                    <img src={`/img/works/${work.path}/1.jpg`} alt={work.title} />
+                <li key={`${work.category}/${work.work}`}>
+                  <a href={`/works/${work.category}/${work.work}`}>
+                    <Photo src={photoPath(work.category, work.work, 1)} alt={work.title} />
                   </a>
                 </li>
               )

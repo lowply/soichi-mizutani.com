@@ -1,6 +1,7 @@
 import { TwoColumnsContainer } from './containers'
 
-import { Data } from './data'
+import { Data, photoPath } from './data'
+import { Photo } from './photo'
 
 interface WorksProps {
   categoryName: string
@@ -29,7 +30,7 @@ export const Works = ({ categoryName, workName }: WorksProps) => {
                       href={`/works/${categoryName}/${key}/`}
                       data-title={category.works[key].title_en}
                     >
-                      <img src={`/img/works/${categoryName}/${key}/1.jpg`} alt={category.works[key].title_en} />
+                      <Photo src={photoPath(categoryName, key, 1)} alt={category.works[key].title_en} />
                     </a>
                   </li>
                 ))}
@@ -44,7 +45,13 @@ export const Works = ({ categoryName, workName }: WorksProps) => {
               <div>
                 <ul>
                   {[...Array(photos)].map((_, i) => (
-                    <li><img src={`/img/works/${categoryName}/${workName}/${i + 1}.jpg`} /></li>
+                    <li>
+                      <Photo
+                        src={photoPath(categoryName, workName, i + 1)}
+                        alt={`${work.title_en}, photo ${i + 1} of ${photos}`}
+                        lazy={i > 0}
+                      />
+                    </li>
                   ))}
                 </ul>
               </div>

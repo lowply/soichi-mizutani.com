@@ -10,6 +10,31 @@ export interface Category {
   works: Record<string, Work>
 }
 
+export const headerImage = '/img/header.jpg'
+
+export const workPath = (category: string, work: string) => `/works/${category}/${work}/`
+
+export const photoPath = (category: string, work: string, index: number) =>
+  `/img/works/${category}/${work}/${index}.jpg`
+
+export const findCategory = (category: string): Category | undefined =>
+  Object.hasOwn(Data, category) ? Data[category] : undefined
+
+export const findWork = (category: string, work: string): Work | undefined => {
+  const works = findCategory(category)?.works
+  return works && Object.hasOwn(works, work) ? works[work] : undefined
+}
+
+// Every image the site links to; the build fails if any of these is missing.
+export const referencedImages = (): string[] => [
+  headerImage,
+  ...Object.entries(Data).flatMap(([category, { works }]) =>
+    Object.entries(works).flatMap(([work, { photos }]) =>
+      Array.from({ length: photos }, (_, i) => photoPath(category, work, i + 1))
+    )
+  ),
+]
+
 export const Data: Record<string, Category> = {
   'architecture-house': {
     title: 'Architecture / House',
@@ -178,7 +203,7 @@ export const Data: Record<string, Category> = {
       'mamuro': {
         title_en: 'Mamuro Dental Clinic Yamagata',
         title_ja: 'まむろ歯科 山形',
-        photos: 17
+        photos: 16
       },
       'funada': {
         title_en: 'Funada Dental Clinic Chofu',
