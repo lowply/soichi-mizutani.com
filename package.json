@@ -12,7 +12,10 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
     "vite": "^6.4.6",
-    "vite-ssr-components": "^0.5.1",
+    "vite-ssr-components": "^0.5.2",
     "wrangler": "^4.176.1"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
