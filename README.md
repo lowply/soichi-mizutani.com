@@ -33,6 +33,7 @@ Set `ALLOW_MISSING_IMAGES=1` to turn the failure into a warning. Use it only whe
 npm run build    # production build, including the image check
 npm run smoke    # serve the build with `vite preview` and crawl every page, asset, and image
 npm run check    # build + smoke
+npm run validate # catalogue check only; does not need the image library
 ```
 
 ## Deployment

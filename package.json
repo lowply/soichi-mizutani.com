@@ -10,6 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "smoke": "node script/smoke.mjs",
+    "validate": "node script/validate-catalogue.mjs",
     "check": "vite build && node script/smoke.mjs",
     "deploy": "vite build && node script/smoke.mjs && wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
