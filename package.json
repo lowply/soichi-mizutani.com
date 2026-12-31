@@ -1,16 +1,26 @@
 {
   "name": "soichi-mizutani.com",
+  "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "smoke": "node script/smoke.mjs",
+    "check": "vite build && node script/smoke.mjs",
+    "deploy": "vite build && node script/smoke.mjs && wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "hono": "^5.0.7",
-    "tailwindcss": "^4.3.5"
+    "hono": "^5.0.7"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.6",
     "vite-ssr-components": "^0.9.0",
     "wrangler": "^4.176.1"
