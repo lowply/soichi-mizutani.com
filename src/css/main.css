@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Keep the pre-4.3 system font stack so Japanese text falls back to the OS UI font */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 /* ================= */
 /* Global */
 /* ================= */

@@ -5,9 +5,9 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.17",
+    "@tailwindcss/vite": "^4.3.5",
     "hono": "^4.13.28",
-    "tailwindcss": "^4.1.17"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
