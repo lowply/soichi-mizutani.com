@@ -15,11 +15,14 @@ body {
     &:hover {
       @apply text-neutral-400;
     }
+    &:focus-visible {
+      @apply outline-2 outline-offset-2 outline-neutral-800;
+    }
   }
   div#container {
-    @apply w-6xl mx-auto flex flex-col gap-40;
+    @apply w-full max-w-6xl mx-auto px-4 xl:px-0 flex flex-col gap-16 md:gap-40;
     > header {
-      @apply flex justify-between;
+      @apply flex flex-col gap-4 pt-4 md:flex-row md:justify-between md:pt-0;
       h1 {
         @apply text-xl text-neutral-500 tracking-wide;
         a {
@@ -74,9 +77,9 @@ body {
     }
     &.two-columns {
       > main {
-        @apply flex flex-row gap-36;
+        @apply flex flex-col gap-12 md:flex-row md:gap-36;
         > nav {
-          @apply w-[15%] leading-6;
+          @apply w-full md:w-[15%] md:shrink-0 leading-6;
           h5 {
             @apply font-bold mb-3;
           }
@@ -97,7 +100,7 @@ body {
           }
         }
         > section {
-          @apply w-[85%];
+          @apply w-full min-w-0 md:w-[85%];
         }
       }
     }
@@ -113,12 +116,12 @@ body {
             @apply mb-12;
           }
           > ul {
-            @apply flex justify-between;
+            @apply flex flex-wrap justify-center gap-2 md:flex-nowrap md:justify-between md:gap-0;
             > li {
               @apply w-[70px] h-[70px] bg-black;
               > a {
                 @apply opacity-60;
-                &:hover {
+                &:hover, &:focus-visible {
                   @apply opacity-100;
                 }
                 > img {
@@ -196,7 +199,7 @@ body {
           }
           > article {
             > nav {
-              @apply w-[700px];
+              @apply w-full max-w-[700px];
               > ul {
                 @apply flex flex-wrap gap-2;
                 > li {
@@ -213,7 +216,10 @@ body {
               h3 {
                 @apply text-xl text-neutral-500 mt-18 mb-6;
                 & .j {
-                  @apply text-sm font-light;
+                  @apply block text-sm font-light;
+                }
+                & .e {
+                  @apply block;
                 }
               }
             }

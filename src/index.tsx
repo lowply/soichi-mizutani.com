@@ -8,7 +8,8 @@ import { Top } from './top'
 import { About } from './about'
 import { Contact } from './contact'
 import { Works } from './works'
-import { Data } from './data'
+import { findCategory, findWork, workPath } from './data'
+import { parseLang } from './language-selector'
 
 type Variables = {
   title?: string
@@ -73,50 +74,43 @@ app.get('/', (c) => {
 app.get('/about/', (c) => {
   c.set('title', "About")
   return c.render(
-    <About />
+    <About lang={parseLang(c.req.query('lang'))} />
   )
 })
 
 app.get('/contact/', (c) => {
   c.set('title', "Contact")
   return c.render(
-    <Contact />
+    <Contact lang={parseLang(c.req.query('lang'))} />
   )
 })
 
-// Defaults to the first work in the category
+// Defaults to the first work listed in the category in src/data.ts
 app.get('/works/:category/', (c) => {
   const category = c.req.param('category')
+  const first = Object.keys(findCategory(category)?.works ?? {})[0]
 
-  if (!Data[category]) {
-    return c.notFound()
-  }
-
-  const first = Object.keys(Data[category].works)[0]
   if (!first) {
     return c.notFound()
   }
 
-  return c.redirect(`/works/${category}/${first}/`)
+  return c.redirect(workPath(category, first))
 })
 
 app.get('/works/:category/:work/', (c) => {
-  const category = c.req.param('category')
-  const work = c.req.param('work')
+  const categoryName = c.req.param('category')
+  const workName = c.req.param('work')
+  const category = findCategory(categoryName)
+  const work = findWork(categoryName, workName)
 
-  if (!Data[category]) {
+  if (!category || !work) {
     return c.notFound()
   }
 
-  if (!Data[category].works[work]) {
-    return c.notFound()
-  }
-
-  const workData = Data[category].works[work]
-  c.set('title', workData.title_en)
+  c.set('title', work.title_en)
 
   return c.render(
-    <Works categoryName={category} workName={work} />
+    <Works categoryName={categoryName} category={category} workName={workName} work={work} />
   )
 })
 

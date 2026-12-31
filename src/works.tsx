@@ -1,16 +1,16 @@
 import { TwoColumnsContainer } from './containers'
 
-import { Data, photoPath } from './data'
+import { photoPath, workPath, type Category, type Work } from './data'
 import { Photo } from './photo'
 
 interface WorksProps {
   categoryName: string
+  category: Category
   workName: string
+  work: Work
 }
 
-export const Works = ({ categoryName, workName }: WorksProps) => {
-  const category = Data[categoryName]
-  const work = category.works[workName]
+export const Works = ({ categoryName, category, workName, work }: WorksProps) => {
   const photos = work.photos
 
   return (
@@ -22,15 +22,16 @@ export const Works = ({ categoryName, workName }: WorksProps) => {
             <span></span>
           </h2>
           <article>
-            <nav>
+            <nav aria-label={`${category.title} works`}>
               <ul>
-                {Object.keys(category.works).map((key) => (
+                {Object.entries(category.works).map(([key, item]) => (
                   <li>
                     <a
-                      href={`/works/${categoryName}/${key}/`}
-                      data-title={category.works[key].title_en}
+                      href={workPath(categoryName, key)}
+                      data-title={item.title_en}
+                      aria-current={key === workName ? 'page' : undefined}
                     >
-                      <Photo src={photoPath(categoryName, key, 1)} alt={category.works[key].title_en} />
+                      <Photo src={photoPath(categoryName, key, 1)} alt={item.title_en} />
                     </a>
                   </li>
                 ))}
@@ -38,13 +39,13 @@ export const Works = ({ categoryName, workName }: WorksProps) => {
             </nav>
             <section>
               <h3>
-                <div class="j">{work.title_ja}</div>
-                <div class="e">{work.title_en}</div>
+                <span class="j" lang="ja">{work.title_ja}</span>
+                <span class="e">{work.title_en}</span>
               </h3>
               <div>{work.body}</div>
               <div>
                 <ul>
-                  {[...Array(photos)].map((_, i) => (
+                  {Array.from({ length: photos }, (_, i) => (
                     <li>
                       <Photo
                         src={photoPath(categoryName, workName, i + 1)}
@@ -62,4 +63,3 @@ export const Works = ({ categoryName, workName }: WorksProps) => {
     </div>
   )
 }
-

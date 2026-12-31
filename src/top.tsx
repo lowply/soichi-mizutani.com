@@ -1,5 +1,5 @@
 import { SingleColumnContainer } from './containers'
-import { headerImage, photoPath } from './data'
+import { headerImage, photoPath, workPath } from './data'
 import { Photo } from './photo'
 
 export const Top = () => {
@@ -24,7 +24,7 @@ export const Top = () => {
             {works.map(work => {
               return (
                 <li key={`${work.category}/${work.work}`}>
-                  <a href={`/works/${work.category}/${work.work}`}>
+                  <a href={workPath(work.category, work.work)}>
                     <Photo src={photoPath(work.category, work.work, 1)} alt={work.title} />
                   </a>
                 </li>

@@ -123,6 +123,17 @@ const run = async () => {
   await expectStatus('/works/no-such-category/', 404)
   await expectStatus('/works/interior-shop/no-such-project/', 404)
   await expectStatus('/about', 301, '/about/')
+  await expectStatus('/works/constructor/', 404)
+  await expectStatus('/works/interior-shop/constructor/', 404)
+  await expectStatus('/works/interior-shop/__proto__/', 404)
+
+  for (const [path, lang] of [['/about/', 'ja'], ['/about/?lang=en', 'en'], ['/contact/?lang=en', 'en']]) {
+    const html = await (await get(path)).text()
+    const visible = [...html.matchAll(/<div data-lang-panel="(ja|en)"[^>]*>/g)]
+      .filter(([tag]) => !/\shidden(?:[\s=>])/.test(tag))
+      .map(([, panel]) => panel)
+    if (visible.join() !== lang) fail(`${path} should show only the ${lang} panel, shows: ${visible.join() || 'none'}`)
+  }
 
   const statusCounts = {}
   for (const status of pages.values()) statusCounts[status] = (statusCounts[status] ?? 0) + 1

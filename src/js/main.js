@@ -7,7 +7,7 @@
   if (navLinks.length != 0) {
     navLinks.forEach(link => {
       const href = link.getAttribute('href')
-      if (window.location.pathname.includes(href)) {
+      if (window.location.pathname.startsWith(href)) {
         link.classList.add('active');
       } else {
         link.classList.remove('active');
@@ -70,30 +70,36 @@
       root.dataset.activeLang = lang
 
       panels.forEach((panel) => {
-        const isActive = panel.getAttribute('data-lang-panel') === lang
-        panel.toggleAttribute('hidden', !isActive)
-        panel.setAttribute('aria-hidden', String(!isActive))
+        panel.hidden = panel.getAttribute('data-lang-panel') !== lang
       })
 
       links.forEach((link) => {
         const isActive = link.dataset.lang === lang
-        link.toggleAttribute('aria-current', isActive)
+        if (isActive) {
+          link.setAttribute('aria-current', 'true')
+        } else {
+          link.removeAttribute('aria-current')
+        }
         link.classList.toggle('font-bold', isActive)
       })
     }
 
-    const initialLang = readStoredLang() ?? DEFAULT_LANG
+    const params = new URLSearchParams(window.location.search)
+    const urlLang = params.get('lang')
+    const initialLang = urlLang === 'ja' || urlLang === 'en' ? urlLang : readStoredLang() ?? DEFAULT_LANG
     applyLang(initialLang)
 
     links.forEach((link) => {
       link.addEventListener('click', (event) => {
-        event.preventDefault()
         const lang = link.dataset.lang
-        if (!lang) {
+        if (lang !== 'ja' && lang !== 'en') {
           return
         }
+        event.preventDefault()
         applyLang(lang)
         persistLang(lang)
+        params.set('lang', lang)
+        history.replaceState(null, '', `${window.location.pathname}?${params}`)
       })
     })
   }
