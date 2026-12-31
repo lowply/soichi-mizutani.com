@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { jsxRenderer } from 'hono/jsx-renderer'
+import { secureHeaders } from 'hono/secure-headers'
 import { Script, Link, ViteClient } from 'vite-ssr-components/hono'
 import { appendTrailingSlash } from 'hono/trailing-slash'
 
@@ -33,6 +34,32 @@ const renderer = jsxRenderer(({ children }, c) => {
   )
 })
 
+app.use(secureHeaders({
+  // The dev server injects inline styles for hot reload, so the policy only
+  // applies to production builds.
+  contentSecurityPolicy: import.meta.env.PROD
+    ? {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
+        imgSrc: ["'self'"],
+        fontSrc: ["'self'"],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        frameAncestors: ["'none'"],
+      }
+    : undefined,
+  xFrameOptions: 'DENY',
+  referrerPolicy: 'strict-origin-when-cross-origin',
+  strictTransportSecurity: 'max-age=15552000',
+  permissionsPolicy: {
+    camera: [],
+    microphone: [],
+    geolocation: [],
+  },
+}))
 app.use(renderer)
 app.use(appendTrailingSlash())
 
