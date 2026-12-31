@@ -126,6 +126,8 @@ const run = async () => {
   await expectStatus('/works/constructor/', 404)
   await expectStatus('/works/interior-shop/constructor/', 404)
   await expectStatus('/works/interior-shop/__proto__/', 404)
+  await expectStatus('/works/interior-shop/', 302, '/works/interior-shop/iguaneye/')
+  await expectStatus('/works/interior-medical/', 302, '/works/interior-medical/waseda/')
 
   for (const [path, lang] of [['/about/', 'ja'], ['/about/?lang=en', 'en'], ['/contact/?lang=en', 'en']]) {
     const html = await (await get(path)).text()

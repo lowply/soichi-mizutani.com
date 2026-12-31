@@ -7,6 +7,8 @@ export interface Work {
 
 export interface Category {
   title: string
+  // The work shown when visiting /works/<category>/
+  defaultWork: string
   works: Record<string, Work>
 }
 
@@ -25,6 +27,15 @@ export const findWork = (category: string, work: string): Work | undefined => {
   return works && Object.hasOwn(works, work) ? works[work] : undefined
 }
 
+// Returns catalogue mistakes that would break a page; the build fails on any.
+export const catalogueProblems = (): string[] =>
+  Object.entries(Data).flatMap(([category, { defaultWork, works }]) => [
+    ...(Object.hasOwn(works, defaultWork) ? [] : [`${category}: defaultWork '${defaultWork}' is not one of its works`]),
+    ...Object.entries(works)
+      .filter(([, { photos }]) => !Number.isInteger(photos) || photos < 1)
+      .map(([work]) => `${category}/${work}: photos must be a positive integer`),
+  ])
+
 // Every image the site links to; the build fails if any of these is missing.
 export const referencedImages = (): string[] => [
   headerImage,
@@ -38,6 +49,7 @@ export const referencedImages = (): string[] => [
 export const Data: Record<string, Category> = {
   'architecture-house': {
     title: 'Architecture / House',
+    defaultWork: 'hasegawa-house',
     works: {
       'hasegawa-house': {
         title_en: 'Hasegawa Dental Office',
@@ -88,6 +100,7 @@ export const Data: Record<string, Category> = {
   },
   'exhibition': {
     title: 'Exhibition',
+    defaultWork: 'pole',
     works: {
       'pole': {
         title_en: '一本の棒 / 2011',
@@ -104,6 +117,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-bar': {
     title: 'Interior Design / Bar',
+    defaultWork: 'mbjakarta',
     works: {
       'mbjakarta': {
         title_en: 'Motion Blue Jakarta',
@@ -129,6 +143,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-gallery': {
     title: 'Interior Design / Gallery',
+    defaultWork: 'washiya',
     works: {
       'washiya': {
         title_en: 'WASHIYA SUGIHARA WASHIPAPER',
@@ -169,6 +184,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-hotel': {
     title: 'Interior Design / Hotel',
+    defaultWork: 'azabu-kyoto',
     works: {
       'azabu-kyoto': {
         title_en: 'Auberge Azabu Kyoto',
@@ -179,6 +195,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-medical': {
     title: 'Interior Design / Medical',
+    defaultWork: 'waseda',
     works: {
       'waseda': {
         title_en: 'Waseda no Mori Skin Clinic',
@@ -229,6 +246,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-office': {
     title: 'Interior Design / Office',
+    defaultWork: 'dnp-lab',
     works: {
       'dnp-lab': {
         title_en: 'DNP P&I Lab Gotanda',
@@ -254,6 +272,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-restaurant': {
     title: 'Interior Design / Restaurant',
+    defaultWork: 'al-che-cciano-con-cert',
     works: {
       'al-che-cciano-con-cert': {
         title_en: 'Al-che-cciano con cert',
@@ -334,6 +353,7 @@ export const Data: Record<string, Category> = {
   },
   'interior-shop': {
     title: 'Interior Design / Shop',
+    defaultWork: 'iguaneye',
     works: {
       'iguaneye': {
         title_en: 'iGUANEYE',
@@ -389,6 +409,7 @@ export const Data: Record<string, Category> = {
   },
   'other-complex': {
     title: 'Other / Complex',
+    defaultWork: 'qualia',
     works: {
       'qualia': {
         title_en: 'Qualia Minami-Azabu',

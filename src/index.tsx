@@ -85,16 +85,16 @@ app.get('/contact/', (c) => {
   )
 })
 
-// Defaults to the first work listed in the category in src/data.ts
+// Redirects to the category's defaultWork from src/data.ts
 app.get('/works/:category/', (c) => {
-  const category = c.req.param('category')
-  const first = Object.keys(findCategory(category)?.works ?? {})[0]
+  const categoryName = c.req.param('category')
+  const category = findCategory(categoryName)
 
-  if (!first) {
+  if (!category || !findWork(categoryName, category.defaultWork)) {
     return c.notFound()
   }
 
-  return c.redirect(workPath(category, first))
+  return c.redirect(workPath(categoryName, category.defaultWork))
 })
 
 app.get('/works/:category/:work/', (c) => {
