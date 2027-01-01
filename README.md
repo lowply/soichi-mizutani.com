@@ -30,10 +30,11 @@ Set `ALLOW_MISSING_IMAGES=1` to turn the failure into a warning. Use it only whe
 ## Checks
 
 ```shell
-npm run build    # production build, including the image check
-npm run smoke    # serve the build with `vite preview` and crawl every page, asset, and image
-npm run check    # build + smoke
-npm run validate # catalogue check only; does not need the image library
+npm run build      # production build, including the image check
+npm run smoke      # serve the build with `vite preview` and crawl every page, asset, and image
+npm run check      # build + smoke
+npm run validate   # catalogue check only; does not need the image library
+npm run cf-typegen # write Worker types from cloudflare.config.ts to .cloudflare/types/index.d.ts
 ```
 
 ## Deployment
@@ -42,8 +43,12 @@ npm run validate # catalogue check only; does not need the image library
 npm run deploy
 ```
 
-This builds, runs the smoke check, and then deploys with Wrangler.
+This builds, runs the smoke check, and then deploys the already-built output with `cf deploy --prebuilt`, so the deployed Worker is exactly the one the smoke check tested. To check a deploy without uploading anything, run `npm run build && npx cf deploy --prebuilt --dry-run`.
+
+Deploying requires the `cf` CLI to be signed in (`cf auth login`) or `CLOUDFLARE_API_TOKEN` to be set.
 
 ## Hosting
 
-Cloudflare Workers. The Worker configuration is `wrangler.jsonc`.
+Cloudflare Workers. The Worker configuration is `cloudflare.config.ts`. The build (Cloudflare Vite plugin 2) writes its output to `.cloudflare/output`.
+
+The custom domain `soichi-mizutani.com` is managed in the Cloudflare dashboard, not in `cloudflare.config.ts`. `cf deploy` only changes custom domains and routes that the config declares, so it leaves the dashboard domain in place.

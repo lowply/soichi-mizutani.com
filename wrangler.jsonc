@@ -1,6 +1,0 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "soichi",
-  "compatibility_date": "2026-12-17",
-  "main": "./src/index.tsx"
-}
