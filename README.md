@@ -37,6 +37,8 @@ npm run validate   # catalogue check only; does not need the image library
 npm run cf-typegen # write Worker types from cloudflare.config.ts to .cloudflare/types/index.d.ts
 ```
 
+`script/test` runs the full verification in one go: `npm run validate`, `npm run build`, `npm run smoke`, and `npm audit`, stopping at the first failure. With `ALLOW_MISSING_IMAGES=1` it also passes `--allow-missing-images` to the smoke check. CI (`.github/workflows/ci.yml`) runs `script/test` this way on every push and pull request, because the image library is not available there.
+
 ## Deployment
 
 ```shell
