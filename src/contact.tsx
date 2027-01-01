@@ -1,5 +1,5 @@
 import { TwoColumnsContainer } from './containers'
-import { LanguageSelector } from './language-selector'
+import { LanguageSection, type Lang } from './language-selector'
 
 const CompanyJa = () => (
   <div id="ja">
@@ -23,7 +23,7 @@ const CompanyJa = () => (
       </tr>
       <tr>
         <th>代表取締役</th>
-        <td><a href="/about">水谷壮市</a></td>
+        <td><a href="/about/">水谷壮市</a></td>
       </tr>
       <tr>
         <th>所在地</th>
@@ -178,19 +178,10 @@ const CompanyEn = () => (
   </div>
 )
 
-export const Contact = () => (
+export const Contact = ({ lang }: { lang: Lang }) => (
   <div id="contact">
     <TwoColumnsContainer>
-      <section data-lang-root data-active-lang="ja">
-        <h2>Contact</h2>
-        <LanguageSelector />
-        <div data-lang-panel="ja">
-          <CompanyJa />
-        </div>
-        <div data-lang-panel="en" hidden aria-hidden="true">
-          <CompanyEn />
-        </div>
-      </section>
+      <LanguageSection title="Contact" lang={lang} ja={<CompanyJa />} en={<CompanyEn />} />
     </TwoColumnsContainer>
   </div>
 )

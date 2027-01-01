@@ -1,5 +1,5 @@
 import { TwoColumnsContainer } from './containers'
-import { LanguageSelector } from './language-selector'
+import { LanguageSection, type Lang } from './language-selector'
 
 const ProfileJa = () => (
   <div id="ja">
@@ -191,11 +191,11 @@ const ProfileJa = () => (
         <td>「日経アーキテクチャー」P11-30 特集</td>
         <td>日本</td>
       </tr>
-      <tr></tr>
-      <th rowspan="3">1993
+      <tr>
+        <th rowspan="3">1993</th>
         <td>「室内」</td>
         <td>日本</td>
-      </th>
+      </tr>
       <tr>
         <td>「商店建築」</td>
         <td>日本</td>
@@ -335,7 +335,7 @@ const ProfileEn = () => (
         <td>Nashop Lighting Contest [Nashop Awards of recognition]</td>
       </tr>
       <tr>
-        <td>1989</td>
+        <th>1989</th>
         <td>Shotenkenchiku(Japanese monthily magazine of commercial architecture design,shop design&interrior design) [Competition Design award of Exellence]</td>
       </tr>
       <tr>
@@ -446,11 +446,11 @@ const ProfileEn = () => (
         <td>&quot;Nikkei Architecture&quot; Nov.11 - magazine</td>
         <td>Japan</td>
       </tr>
-      <tr></tr>
-      <th rowspan="3">1993
+      <tr>
+        <th rowspan="3">1993</th>
         <td>&quot;Shitunai&quot; - Interrior design magazine</td>
         <td>Japan</td>
-      </th>
+      </tr>
       <tr>
         <td>&quot; Shotenkenchiku&quot;</td>
         <td>Japan</td>
@@ -522,19 +522,10 @@ const ProfileEn = () => (
   </div>
 )
 
-export const About = () => (
+export const About = ({ lang }: { lang: Lang }) => (
   <div id="about">
     <TwoColumnsContainer>
-      <section data-lang-root data-active-lang="ja">
-        <h2>About</h2>
-        <LanguageSelector />
-        <div data-lang-panel="ja">
-          <ProfileJa />
-        </div>
-        <div data-lang-panel="en" hidden aria-hidden="true">
-          <ProfileEn />
-        </div>
-      </section>
+      <LanguageSection title="About" lang={lang} ja={<ProfileJa />} en={<ProfileEn />} />
     </TwoColumnsContainer>
   </div>
 )

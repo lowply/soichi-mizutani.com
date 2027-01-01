@@ -2,18 +2,38 @@
 
 [soichi-mizutani.com](https://soichi-mizutani.com)
 
+## Requirements
+
+Node.js 22.19 or later.
+
 ## Development
 
 ```shell
-npm i && npm run dev
+npm ci
+npm run dev
 ```
+
+`script/server` is a shortcut for `npm run dev`.
 
 ## Assets
 
-`public/img` is ignored.
+Photos are not stored in this repository. `public/img` is ignored by Git and must be linked to the image library before building:
 
 ```shell
 ln -s /path/to/assets/img public/img
+```
+
+The image catalogue lives in `src/data.ts`. `npm run build` checks every image the site references (`/img/header.jpg` and `/img/works/<category>/<work>/<n>.jpg` for each work's `photos` count) and fails if any is missing or is not a readable JPEG. The same check records each image's width and height so pages reserve space before images load.
+
+Set `ALLOW_MISSING_IMAGES=1` to turn the failure into a warning. Use it only where the image library is unavailable, such as CI; never for a build you deploy.
+
+## Checks
+
+```shell
+npm run build    # production build, including the image check
+npm run smoke    # serve the build with `vite preview` and crawl every page, asset, and image
+npm run check    # build + smoke
+npm run validate # catalogue check only; does not need the image library
 ```
 
 ## Deployment
@@ -22,6 +42,8 @@ ln -s /path/to/assets/img public/img
 npm run deploy
 ```
 
+This builds, runs the smoke check, and then deploys with Wrangler.
+
 ## Hosting
 
-Cloudflare Workers
+Cloudflare Workers. The Worker configuration is `wrangler.jsonc`.

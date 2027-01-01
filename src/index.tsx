@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { jsxRenderer } from 'hono/jsx-renderer'
+import { secureHeaders } from 'hono/secure-headers'
 import { Script, Link, ViteClient } from 'vite-ssr-components/hono'
 import { appendTrailingSlash } from 'hono/trailing-slash'
 
@@ -7,7 +8,8 @@ import { Top } from './top'
 import { About } from './about'
 import { Contact } from './contact'
 import { Works } from './works'
-import { Data } from './data'
+import { findCategory, findWork, workPath } from './data'
+import { parseLang } from './language-selector'
 
 type Variables = {
   title?: string
@@ -33,6 +35,32 @@ const renderer = jsxRenderer(({ children }, c) => {
   )
 })
 
+app.use(secureHeaders({
+  // The dev server injects inline styles for hot reload, so the policy only
+  // applies to production builds.
+  contentSecurityPolicy: import.meta.env.PROD
+    ? {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'"],
+        imgSrc: ["'self'"],
+        fontSrc: ["'self'"],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        frameAncestors: ["'none'"],
+      }
+    : undefined,
+  xFrameOptions: 'DENY',
+  referrerPolicy: 'strict-origin-when-cross-origin',
+  strictTransportSecurity: 'max-age=15552000',
+  permissionsPolicy: {
+    camera: [],
+    microphone: [],
+    geolocation: [],
+  },
+}))
 app.use(renderer)
 app.use(appendTrailingSlash())
 
@@ -46,50 +74,43 @@ app.get('/', (c) => {
 app.get('/about/', (c) => {
   c.set('title', "About")
   return c.render(
-    <About />
+    <About lang={parseLang(c.req.query('lang'))} />
   )
 })
 
 app.get('/contact/', (c) => {
   c.set('title', "Contact")
   return c.render(
-    <Contact />
+    <Contact lang={parseLang(c.req.query('lang'))} />
   )
 })
 
-// Defaults to the first work in the category
+// Redirects to the category's defaultWork from src/data.ts
 app.get('/works/:category/', (c) => {
-  const category = c.req.param('category')
+  const categoryName = c.req.param('category')
+  const category = findCategory(categoryName)
 
-  if (!Data[category]) {
+  if (!category || !findWork(categoryName, category.defaultWork)) {
     return c.notFound()
   }
 
-  const first = Object.keys(Data[category].works)[0]
-  if (!first) {
-    return c.notFound()
-  }
-
-  return c.redirect(`/works/${category}/${first}/`)
+  return c.redirect(workPath(categoryName, category.defaultWork))
 })
 
 app.get('/works/:category/:work/', (c) => {
-  const category = c.req.param('category')
-  const work = c.req.param('work')
+  const categoryName = c.req.param('category')
+  const workName = c.req.param('work')
+  const category = findCategory(categoryName)
+  const work = findWork(categoryName, workName)
 
-  if (!Data[category]) {
+  if (!category || !work) {
     return c.notFound()
   }
 
-  if (!Data[category].works[work]) {
-    return c.notFound()
-  }
-
-  const workData = Data[category].works[work]
-  c.set('title', workData.title_en)
+  c.set('title', work.title_en)
 
   return c.render(
-    <Works categoryName={category} workName={work} />
+    <Works categoryName={categoryName} category={category} workName={workName} work={work} />
   )
 })
 
