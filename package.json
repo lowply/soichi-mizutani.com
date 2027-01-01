@@ -12,19 +12,19 @@
     "smoke": "node script/smoke.mjs",
     "validate": "node script/validate-catalogue.mjs",
     "check": "vite build && node script/smoke.mjs",
-    "deploy": "vite build && node script/smoke.mjs && wrangler deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "deploy": "vite build && node script/smoke.mjs && cf deploy --prebuilt",
+    "cf-typegen": "cf workers types"
   },
   "dependencies": {
     "hono": "^5.0.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@tailwindcss/vite": "^4.3.5",
+    "cf": "^1.4.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6",
-    "vite-ssr-components": "^0.9.0",
-    "wrangler": "^4.176.1"
+    "vite-ssr-components": "^0.9.0"
   },
   "overrides": {
     "ws": "8.23.4"

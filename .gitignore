@@ -34,3 +34,8 @@ lerna-debug.log*
 .DS_Store
 
 public/img
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
