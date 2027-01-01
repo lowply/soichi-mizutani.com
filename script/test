@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Runs the full verification: catalogue validation, production build, smoke test, and npm audit.
+# Set ALLOW_MISSING_IMAGES=1 where the photo library is unavailable (such as CI).
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+smoke_args=()
+if [ "${ALLOW_MISSING_IMAGES:-}" = "1" ]; then
+  echo "ALLOW_MISSING_IMAGES=1: missing images are warnings, not failures"
+  smoke_args+=(--allow-missing-images)
+fi
+
+step() {
+  echo
+  echo "==> $*"
+  "$@"
+}
+
+step npm run validate
+step npm run build
+step npm run smoke -- ${smoke_args[@]+"${smoke_args[@]}"}
+step npm audit
+
+echo
+echo "All checks passed"
